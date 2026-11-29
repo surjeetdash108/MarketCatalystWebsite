@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LogoMark } from "./LogoMark";
 import { APP_LOGIN_URL, APP_SIGNUP_URL } from "./app-url";
+import { LEGAL_ENTITY } from "@/lib/legal/entity";
 
 // New for the marketing site — MarketCatalystUI's landing page had no footer
 // of its own. Built in the same `hw-*` / CSS-custom-property visual language
@@ -50,7 +51,7 @@ export function Footer() {
       </div>
 
       <div className="hw-footer-bottom">
-        <span>© {year} MarketCatalyst. All rights reserved.</span>
+        <span>© {year} {LEGAL_ENTITY}. All rights reserved.</span>
         <span className="hw-footer-disclaimer">Informational purposes only — not investment advice.</span>
       </div>
     </footer>
