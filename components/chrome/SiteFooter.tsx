@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { APP_LOGIN_URL, APP_SIGNUP_URL } from "@/components/marketing/app-url";
 import { BrandMark } from "./BrandMark";
+import { LEGAL_ENTITY } from "@/lib/legal/entity";
 
 /** MarketCatalyst's social profiles, in the order the footer shows them. `path` is a 24×24 glyph. */
 const SOCIAL_LINKS = [
@@ -134,7 +135,7 @@ export function SiteFooter() {
       </div>
 
       <div className="mc-footer-bottom">
-        <span>© {year} MarketCatalyst. All rights reserved.</span>
+        <span>© {year} {LEGAL_ENTITY}. All rights reserved.</span>
         <span>Informational purposes only — not investment advice.</span>
       </div>
     </footer>
