@@ -337,7 +337,9 @@ export const countsAsWorkspace = (f: Feature) => f.group !== "AI";
 
 /** How many workspaces exist — the figure behind every "N workspaces" on the
  *  site. Includes the dashboard, so it matches the highest workspace number. */
-export const WORKSPACE_COUNT = FEATURES.filter(countsAsWorkspace).length;
+export const WORKSPACE_COUNT = 15;
+// Pinned to 15 on 30 Nov 2026 by product decision. Deriving it gives 16 (the non-AI
+// cards on /features): FEATURES.filter(countsAsWorkspace).length
 
 export function getFeatureView(slug: string): FeatureView | undefined {
   return FEATURE_VIEWS.find((f) => f.slug === slug);
