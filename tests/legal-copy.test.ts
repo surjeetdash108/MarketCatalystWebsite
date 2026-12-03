@@ -67,8 +67,21 @@ test("one legal entity and one 'Last Updated' date, from lib/legal/entity, on bo
   }
 });
 
+test("Terms §12A: promotional credits only toward a paid subscription, revocable for any reason, on both sites", () => {
+  for (const src of HAS_APP ? [terms, appTerms] : [terms]) {
+    assert.match(src, /12A\. Gift, Referral, and Promotional Credit Policy/);
+    assert.match(src, /apply only toward the fees for a paid subscription/);
+    assert.match(src, /at any time, for any reason or no reason, with or without notice/);
+    assert.match(src, /no cash value/);
+  }
+  if (HAS_APP) {
+    const section = (src: string) => src.slice(src.indexOf('id="promotional-credits"'), src.indexOf('id="dmca"'));
+    assert.equal(section(appTerms).replace(/\s+/g, " "), section(terms).replace(/\s+/g, " "), "same wording in the app");
+  }
+});
+
 test("prior versions are archived in the repo", () => {
-  for (const f of ["terms-2026-10-22.tsx.txt", "privacy-2026-10-22.tsx.txt", "terms-2026-11-17.tsx.txt", "privacy-2026-11-17.tsx.txt"]) {
+  for (const f of ["terms-2026-10-22.tsx.txt", "privacy-2026-10-22.tsx.txt", "terms-2026-11-17.tsx.txt", "privacy-2026-11-17.tsx.txt", "terms-2026-11-27.tsx.txt", "privacy-2026-11-27.tsx.txt"]) {
     assert.ok(fs.existsSync(path.join(process.cwd(), "docs/legal/archive", f)), f);
   }
 });
